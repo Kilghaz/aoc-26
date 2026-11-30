@@ -1,5 +1,7 @@
 use crate::numeric::Numeric;
 
+use strum::{EnumIter};
+
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct Vector2 <T> {
     pub x: T,
@@ -23,7 +25,7 @@ impl <T : Numeric> Vector2 <T> {
     }
 }
 
-#[derive(Debug, Clone, Copy)]
+#[derive(Debug, Clone, Copy, EnumIter)]
 pub enum Direction {
     Up,
 	Down,
@@ -35,40 +37,40 @@ pub enum Direction {
 	DownLeft,
 }
 
-#[derive(Debug, Clone, Copy)]
-pub enum OrthogonalDirections {
+#[derive(Debug, Clone, Copy, EnumIter)]
+pub enum OrthogonalDirection {
     Up,
 	Down,
 	Left,
 	Right,
 }
 
-#[derive(Debug, Clone, Copy)]
-pub enum DiagonalDirections {
+#[derive(Debug, Clone, Copy, EnumIter)]
+pub enum DiagonalDirection {
     UpRight,
 	DownRight,
 	UpLeft,
 	DownLeft,
 }
 
-impl From<OrthogonalDirections> for Direction {
-    fn from(value: OrthogonalDirections) -> Self {
+impl From<OrthogonalDirection> for Direction {
+    fn from(value: OrthogonalDirection) -> Self {
         match value {
-            OrthogonalDirections::Up => Direction::Up,
-            OrthogonalDirections::Down => Direction::Down,
-            OrthogonalDirections::Left => Direction::Left,
-            OrthogonalDirections::Right => Direction::Right,
+            OrthogonalDirection::Up => Direction::Up,
+            OrthogonalDirection::Down => Direction::Down,
+            OrthogonalDirection::Left => Direction::Left,
+            OrthogonalDirection::Right => Direction::Right,
         }
     }
 }
 
-impl From<DiagonalDirections> for Direction {
-    fn from(value: DiagonalDirections) -> Self {
+impl From<DiagonalDirection> for Direction {
+    fn from(value: DiagonalDirection) -> Self {
         match value {
-            DiagonalDirections::UpLeft => Direction::UpLeft,
-            DiagonalDirections::UpRight => Direction::UpRight,
-            DiagonalDirections::DownLeft => Direction::DownLeft,
-            DiagonalDirections::DownRight => Direction::DownRight,
+            DiagonalDirection::UpLeft => Direction::UpLeft,
+            DiagonalDirection::UpRight => Direction::UpRight,
+            DiagonalDirection::DownLeft => Direction::DownLeft,
+            DiagonalDirection::DownRight => Direction::DownRight,
         }
     }
 }
