@@ -1,0 +1,20 @@
+[package]
+name = "aoc26"
+version = "0.1.0"
+edition = "2024"
+default-run = "aoc"
+
+[dependencies]
+chrono = { version = "0.4.45", default-features = false, features = ["clock"] }
+ureq = "3"
+
+[[bin]]
+name = "aoc"
+path = "src/main.rs"
+
+[[bin]]
+name = "generate"
+path = "src/bin/generate.rs"
+
+[profile.release]
+debug = true
