@@ -6,6 +6,7 @@ default-run = "aoc"
 
 [dependencies]
 chrono = { version = "0.4.45", default-features = false, features = ["clock"] }
+num-traits = "0.2.19"
 ureq = "3"
 
 [[bin]]

@@ -22,6 +22,7 @@ name = "aoc26"
 version = "0.1.0"
 dependencies = [
  "chrono",
+ "num-traits",
  "ureq",
 ]
 

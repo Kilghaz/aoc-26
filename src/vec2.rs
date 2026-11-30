@@ -1,20 +1,25 @@
+use crate::numeric::Numeric;
+
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub struct Vector2i {
-    pub x: i64,
-    pub y: i64
+pub struct Vector2 <T> {
+    pub x: T,
+    pub y: T
 }
 
-impl Vector2i {
-    pub fn add(&self, other: Vector2i) -> Vector2i {
-        return Vector2i { x: self.x + other.x, y: self.y + other.y };
+pub type Vector2i = Vector2<i64>;
+pub type Vector2f = Vector2<f64>;
+
+impl <T : Numeric> Vector2 <T> {
+    pub fn add(&self, other: Vector2<T>) -> Vector2<T> {
+        return Vector2::<T> { x: self.x + other.x, y: self.y + other.y };
     }
 
-    pub fn subtract(&self, other: Vector2i) -> Vector2i {
-        return Vector2i { x: self.x - other.x, y: self.y - other.y };
+    pub fn subtract(&self, other: Vector2<T>) -> Vector2<T> {
+        return Vector2::<T> { x: self.x - other.x, y: self.y - other.y };
     }
 
-    pub fn multiply(&self, scalar: i64) -> Vector2i {
-        return Vector2i { x: self.x * scalar, y: self.y * scalar };
+    pub fn multiply(&self, scalar: T) -> Vector2<T> {
+        return Vector2::<T> { x: self.x * scalar, y: self.y * scalar };
     }
 }
 
