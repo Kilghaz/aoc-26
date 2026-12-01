@@ -2,8 +2,8 @@ use std::collections::HashMap;
 
 use crate::parser::parse_ints;
 
-pub fn run(input: &str) -> String {
-    let ids = parse_ints(input);
+pub fn run(_input: &str) -> String {
+    let ids = parse_ints(_input);
 
     let mut counts: HashMap<i64, i64> = HashMap::new();
 
