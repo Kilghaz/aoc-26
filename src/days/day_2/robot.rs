@@ -1,25 +1,24 @@
-use num_traits::abs;
 use crate::days::day_2::pattern::PATTERN;
 
-pub fn run_robot(program: &str) -> i64 {
-    let chars: Vec<char> = format!("r{program}").chars().collect();
+const START: char = 'r';
 
-    return chars.windows(2).map(|window| {
-        return distance_between(window[0], window[1]);
-    }).sum();
+pub fn run_robot(program: &str) -> i64 {
+    std::iter::once(START)
+        .chain(program.chars())
+        .zip(program.chars())
+        .map(|(from, to)| distance_between(from, to))
+        .sum()
 }
 
 pub fn distance_between(a: char, b: char) -> i64 {
-    let index_a = PATTERN.find(a).unwrap() as i64;
-    let index_b = PATTERN.find(b).unwrap() as i64;
+    let n = PATTERN.len();
+    ((position(b) + n - position(a) - 1) % n + 1) as i64
+}
 
-    let distance = index_b - index_a;
-
-    if distance > 0 {
-        return distance;
-    };
-
-    return (PATTERN.len() as i64) - abs(distance);
+fn position(c: char) -> usize {
+    PATTERN
+        .find(c)
+        .unwrap_or_else(|| panic!("{c:?} is not a valid color"))
 }
 
 #[cfg(test)]
