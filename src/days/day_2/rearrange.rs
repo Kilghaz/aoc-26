@@ -1,29 +1,17 @@
-use crate::days::day_2::pattern::PATTERN;
 use crate::days::day_2::robot::distance_between;
-use num_traits::Zero;
 use std::collections::HashMap;
 
 pub fn rearrange_program(program: &str) -> String {
-    let chars: Vec<char> = program.chars().collect();
-    let mut counts: HashMap<char, i64> = PATTERN
-        .chars()
-        .into_iter()
-        .map(|pattern_char| {
-            (
-                pattern_char,
-                chars.iter().filter(|&&c| c == pattern_char).count() as i64,
-            )
-        })
-        .collect();
+    let mut counts: HashMap<char, usize> = HashMap::new();
+    for c in program.chars() {
+        *counts.entry(c).or_default() += 1;
+    }
 
     let mut current = 'r';
     let mut result = String::new();
 
-    while counts.iter().map(|item| item.1).sum::<i64>() > 0 {
-        let next = find_next(current, &counts);
-        if let Some(value) = counts.get_mut(&next) {
-            *value -= 1
-        };
+    while let Some(next) = find_next(current, &counts) {
+        *counts.get_mut(&next).unwrap() -= 1;
         result.push(next);
         current = next;
     }
@@ -31,16 +19,12 @@ pub fn rearrange_program(program: &str) -> String {
     result
 }
 
-fn find_next(current: char, counts: &HashMap<char, i64>) -> char {
-    let mut available: Vec<char> = counts
+fn find_next(current: char, counts: &HashMap<char, usize>) -> Option<char> {
+    counts
         .iter()
-        .filter(|item| !item.1.is_zero())
-        .map(|item| *item.0)
-        .collect();
-
-    available.sort_by(|&a, &b| distance_between(current, b).cmp(&(distance_between(current, a))));
-
-    *available.first().unwrap()
+        .filter(|&(_, &n)| n > 0)
+        .map(|(&c, _)| c)
+        .max_by_key(|&c| distance_between(current, c))
 }
 
 #[cfg(test)]
