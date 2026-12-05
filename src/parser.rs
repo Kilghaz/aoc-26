@@ -1,6 +1,6 @@
 use crate::grid::Grid;
 
-pub fn lines(input: &str) -> Vec<&str> {
+pub fn parse_lines(input: &str) -> Vec<&str> {
     input.lines().collect()
 }
 

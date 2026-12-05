@@ -8,7 +8,7 @@ pub fn run(_input: &str) -> String {
     find_squares(grid, find_squares_for_point).to_string()
 }
 
-pub fn find_squares_for_point(grid: &Grid<bool>, start: Vector2i) -> i64 {
+fn find_squares_for_point(grid: &Grid<bool>, start: Vector2i) -> i64 {
     let mut squares: i64 = 0;
     for dx in 1..grid.width {
         for dy in 0..grid.height {
