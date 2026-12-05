@@ -9,15 +9,36 @@ pub struct Grid<T> {
 }
 
 impl <T> Grid<T> {
+    /// Creates a grid from its cells in row-major order (row 0 first).
+    pub fn new(width: i64, height: i64, cells: Vec<T>) -> Grid<T> {
+        assert_eq!(cells.len() as i64, width * height, "cell count does not match {width}x{height}");
+        return Grid { width, height, cells };
+    }
+
     fn index_of(&self, p: Vector2i) -> Option<usize> {
         if p.x < 0 || p.y < 0 || p.x >= self.width || p.y >= self.height {
             return None;
         }
-        return Some((p.y * self.width + p.x) as usize);
+        Some((p.y * self.width + p.x) as usize)
+    }
+
+    pub fn iter(&self) -> impl Iterator<Item = (Vector2i, &T)> {
+        self.cells.iter().enumerate().map(|(i, value)| {
+            let i = i as i64;
+            (Vector2i { x: i % self.width, y: i / self.width }, value)
+        })
     }
 
     pub fn get(&self, p: Vector2i) -> Option<&T> {
-        return self.index_of(p).map(|i| &self.cells[i]);
+        self.index_of(p).map(|i| &self.cells[i])
+    }
+
+    pub fn map<U>(&self, f: impl Fn(Vector2i, &T) -> U) -> Grid<U> {
+        Grid {
+            width: self.width,
+            height: self.height,
+            cells: self.iter().map(|(p, value)| f(p, value)).collect(),
+        }
     }
 }
 
