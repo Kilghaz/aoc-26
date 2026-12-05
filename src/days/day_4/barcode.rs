@@ -3,31 +3,16 @@ const COLORS: &[char] = &['r', 'o', 'y', 'g', 'b', 'v'];
 pub fn find_pattern_length(barcode: &str) -> usize {
     let barcode_slots: Vec<u8> = barcode.chars().map(slot_mask).collect();
 
-    let mut pattern_length: usize = 0;
-    loop {
-        pattern_length += 1;
-
-        let mut found = true;
-
-        for slot_index in 0..pattern_length {
-            let pattern_invalid = barcode_slots
-                .iter()
+    (1..).find(|&pattern_length| {
+        (0..pattern_length).all(|slot_index| {
+            return barcode_slots.iter()
                 .skip(slot_index)
                 .step_by(pattern_length)
                 .fold(0, |p, c| p | c)
                 .count_ones()
                 > 1;
-
-            if pattern_invalid {
-                found = false;
-                break;
-            }
-        }
-
-        if found {
-            return pattern_length;
-        }
-    }
+        })
+    }).unwrap()
 }
 
 fn slot_mask(slot: char) -> u8 {
