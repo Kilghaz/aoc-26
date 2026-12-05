@@ -7,17 +7,18 @@ pub fn find_pattern_length(barcode: &str) -> usize {
     loop {
         pattern_length += 1;
 
-        let chunks: Vec<&[u8]> = barcode_slots.chunks(pattern_length).collect();
         let mut found = true;
 
         for slot_index in 0..pattern_length {
-            let mut slot: u8 = 0;
-
-            chunks
+            let pattern_invalid = barcode_slots
                 .iter()
-                .for_each(|&slots| slot = slot | slots.get(slot_index).copied().unwrap_or(0));
+                .skip(slot_index)
+                .step_by(pattern_length)
+                .fold(0, |p, c| p | c)
+                .count_ones()
+                > 1;
 
-            if slot.count_ones() > 1 {
+            if pattern_invalid {
                 found = false;
                 break;
             }
