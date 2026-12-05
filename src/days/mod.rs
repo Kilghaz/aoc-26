@@ -5,6 +5,7 @@ pub mod day_1;
 pub mod day_2;
 pub mod day_3;
 pub mod day_4;
+pub mod day_5;
 // modules:end
 
 pub type Part = fn(&str) -> String;
@@ -17,6 +18,7 @@ pub fn get(day: u32) -> Option<[Part; 2]> {
         2 => Some([day_2::part_1::run, day_2::part_2::run]),
         3 => Some([day_3::part_1::run, day_3::part_2::run]),
         4 => Some([day_4::part_1::run, day_4::part_2::run]),
+        5 => Some([day_5::part_1::run, day_5::part_2::run]),
         // days:end
         _ => None,
     }
