@@ -1,56 +1,110 @@
 use crate::numeric::Numeric;
 
-use strum::{EnumIter};
+use std::ops::{Add, Mul, Neg, Sub};
+use strum::EnumIter;
 
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-pub struct Vector2 <T> {
+pub struct Vector2<T> {
     pub x: T,
-    pub y: T
+    pub y: T,
 }
 
 pub type Vector2i = Vector2<i64>;
 pub type Vector2f = Vector2<f64>;
 
-impl <T : Numeric> Vector2 <T> {
+impl<T: Numeric> Vector2<T> {
     pub fn add(&self, other: Vector2<T>) -> Vector2<T> {
-        return Vector2::<T> { x: self.x + other.x, y: self.y + other.y };
+        Vector2::<T> {
+            x: self.x + other.x,
+            y: self.y + other.y,
+        }
     }
 
     pub fn subtract(&self, other: Vector2<T>) -> Vector2<T> {
-        return Vector2::<T> { x: self.x - other.x, y: self.y - other.y };
+        Vector2::<T> {
+            x: self.x - other.x,
+            y: self.y - other.y,
+        }
     }
 
     pub fn multiply(&self, scalar: T) -> Vector2<T> {
-        return Vector2::<T> { x: self.x * scalar, y: self.y * scalar };
+        Vector2::<T> {
+            x: self.x * scalar,
+            y: self.y * scalar,
+        }
+    }
+}
+
+impl<T: Numeric> Add for Vector2<T> {
+    type Output = Vector2<T>;
+
+    fn add(self, other: Self) -> Self::Output {
+        Vector2::<T> {
+            x: self.x + other.x,
+            y: self.y + other.y,
+        }
+    }
+}
+
+impl<T: Numeric> Sub for Vector2<T> {
+    type Output = Vector2<T>;
+
+    fn sub(self, other: Self) -> Self::Output {
+        Vector2::<T> {
+            x: self.x - other.x,
+            y: self.y - other.y,
+        }
+    }
+}
+
+impl<T: Numeric> Mul<T> for Vector2<T> {
+    type Output = Vector2<T>;
+
+    fn mul(self, scalar: T) -> Self::Output {
+        Vector2::<T> {
+            x: self.x * scalar,
+            y: self.y * scalar,
+        }
+    }
+}
+
+impl<T: Numeric + Neg<Output = T>> Neg for Vector2<T> {
+    type Output = Vector2<T>;
+
+    fn neg(self) -> Self::Output {
+        Vector2::<T> {
+            x: -self.x,
+            y: -self.y,
+        }
     }
 }
 
 #[derive(Debug, Clone, Copy, EnumIter)]
 pub enum Direction {
     Up,
-	Down,
-	Left,
-	Right,
-	UpRight,
-	DownRight,
-	UpLeft,
-	DownLeft,
+    Down,
+    Left,
+    Right,
+    UpRight,
+    DownRight,
+    UpLeft,
+    DownLeft,
 }
 
 #[derive(Debug, Clone, Copy, EnumIter)]
 pub enum OrthogonalDirection {
     Up,
-	Down,
-	Left,
-	Right,
+    Down,
+    Left,
+    Right,
 }
 
 #[derive(Debug, Clone, Copy, EnumIter)]
 pub enum DiagonalDirection {
     UpRight,
-	DownRight,
-	UpLeft,
-	DownLeft,
+    DownRight,
+    UpLeft,
+    DownLeft,
 }
 
 impl From<OrthogonalDirection> for Direction {
@@ -78,14 +132,14 @@ impl From<DiagonalDirection> for Direction {
 impl From<Direction> for Vector2i {
     fn from(direction: Direction) -> Self {
         match direction {
-            Direction::Up => Vector2i {x: 0, y: 1},
-            Direction::Down => Vector2i {x: 0, y: -1},
-            Direction::Left => Vector2i {x: -1, y: 0},
-            Direction::Right => Vector2i {x: 1, y: 0},
-            Direction::UpRight => Vector2i {x: 1, y: 1},
-            Direction::DownRight => Vector2i {x: 1, y: -1},
-            Direction::UpLeft => Vector2i {x: -1, y: 1},
-            Direction::DownLeft => Vector2i {x: -1, y: -1},
+            Direction::Up => Vector2i { x: 0, y: 1 },
+            Direction::Down => Vector2i { x: 0, y: -1 },
+            Direction::Left => Vector2i { x: -1, y: 0 },
+            Direction::Right => Vector2i { x: 1, y: 0 },
+            Direction::UpRight => Vector2i { x: 1, y: 1 },
+            Direction::DownRight => Vector2i { x: 1, y: -1 },
+            Direction::UpLeft => Vector2i { x: -1, y: 1 },
+            Direction::DownLeft => Vector2i { x: -1, y: -1 },
         }
     }
 }
