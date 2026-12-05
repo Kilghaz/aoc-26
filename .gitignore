@@ -4,3 +4,4 @@
 session
 # Puzzle inputs must not be published (https://adventofcode.com/about#faq_copying)
 inputs/
+.run/
