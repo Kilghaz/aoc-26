@@ -14,8 +14,7 @@ fn reachable(buttons: &[Box<dyn Button>], presses: usize) -> HashSet<u64> {
         let mut next = Vec::new();
         buttons.iter().for_each(|it| {
             frontier.iter().for_each(|&display| {
-                let mut value = display;
-                value = it.press(value);
+                let value = it.press(display);
                 if seen.insert(value) {
                     next.push(value);
                 }
