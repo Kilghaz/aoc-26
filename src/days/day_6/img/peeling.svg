@@ -1,0 +1,191 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 366" width="760" height="366" role="img" aria-label="Peeling the grid ring by ring until the middle light is left">
+<title>Peeling the grid ring by ring until the middle light is left</title>
+<style>
+  .bg { fill: #ffffff; }
+  text { font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; fill: #1f2328; }
+  .muted { fill: #656d76; }
+  .small { font-size: 12px; }
+  .label { font-size: 13px; }
+  .title { font-size: 14px; font-weight: 600; }
+  .num { font-size: 12px; font-weight: 600; text-anchor: middle; dominant-baseline: central; }
+  .wire { stroke: #afb8c1; stroke-width: 2; }
+  .wire-gone { stroke: #d0d7de; stroke-width: 1.5; stroke-dasharray: 3 4; }
+  .node { fill: #ffffff; stroke: #8c959f; stroke-width: 1.5; }
+  .gone { fill: none; stroke: #d0d7de; stroke-width: 1.5; stroke-dasharray: 3 3; }
+  .border { fill: #fff1e5; stroke: #bc4c00; stroke-width: 2; }
+  .center { fill: #dafbe1; stroke: #1a7f37; stroke-width: 2; }
+  .placed { fill: #ddf4ff; stroke: #0969da; stroke-width: 2; }
+  .new { fill: #fbefff; stroke: #8250df; stroke-width: 2; }
+  .step { stroke: #0969da; stroke-width: 2; fill: none; }
+  .step-new { stroke: #8250df; stroke-width: 2; fill: none; }
+  .flow { stroke: #656d76; stroke-width: 2; fill: none; }
+  .vec-a { stroke: #cf222e; stroke-width: 2.5; fill: none; }
+  .vec-b { stroke: #1a7f37; stroke-width: 2.5; fill: none; }
+  .t-a { fill: #cf222e; }
+  .t-b { fill: #1a7f37; }
+  .axis { stroke: #d0d7de; stroke-width: 1; }
+  .head-step { fill: #0969da; } .head-new { fill: #8250df; } .head-flow { fill: #656d76; }
+  .head-a { fill: #cf222e; } .head-b { fill: #1a7f37; }
+  @media (prefers-color-scheme: dark) {
+    .bg { fill: #0d1117; }
+    text { fill: #e6edf3; }
+    .muted { fill: #9198a1; }
+    .wire { stroke: #484f58; }
+    .wire-gone { stroke: #30363d; }
+    .node { fill: #0d1117; stroke: #6e7681; }
+    .gone { stroke: #30363d; }
+    .border { fill: #3d2611; stroke: #f0883e; }
+    .center { fill: #12261e; stroke: #3fb950; }
+    .placed { fill: #0c2d6b; stroke: #4493f8; }
+    .new { fill: #2b1a45; stroke: #ab7df8; }
+    .step { stroke: #4493f8; } .step-new { stroke: #ab7df8; } .flow { stroke: #9198a1; }
+    .vec-a { stroke: #ff7b72; } .vec-b { stroke: #3fb950; }
+    .t-a { fill: #ff7b72; } .t-b { fill: #3fb950; }
+    .axis { stroke: #30363d; }
+    .head-step { fill: #4493f8; } .head-new { fill: #ab7df8; } .head-flow { fill: #9198a1; }
+    .head-a { fill: #ff7b72; } .head-b { fill: #3fb950; }
+  }
+</style>
+<defs><marker id="head-step" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="head-step"/></marker><marker id="head-new" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="head-new"/></marker><marker id="head-flow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="head-flow"/></marker><marker id="head-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="head-a"/></marker><marker id="head-b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="head-b"/></marker></defs>
+<rect class="bg" width="760" height="366" rx="8"/>
+<line x1="45" y1="62" x2="85" y2="62" class="wire"/>
+<line x1="45" y1="62" x2="45" y2="102" class="wire"/>
+<line x1="85" y1="62" x2="125" y2="62" class="wire"/>
+<line x1="85" y1="62" x2="85" y2="102" class="wire"/>
+<line x1="125" y1="62" x2="165" y2="62" class="wire"/>
+<line x1="125" y1="62" x2="125" y2="102" class="wire"/>
+<line x1="165" y1="62" x2="205" y2="62" class="wire"/>
+<line x1="165" y1="62" x2="165" y2="102" class="wire"/>
+<line x1="205" y1="62" x2="205" y2="102" class="wire"/>
+<line x1="45" y1="102" x2="85" y2="102" class="wire"/>
+<line x1="45" y1="102" x2="45" y2="142" class="wire"/>
+<line x1="85" y1="102" x2="125" y2="102" class="wire"/>
+<line x1="85" y1="102" x2="85" y2="142" class="wire"/>
+<line x1="125" y1="102" x2="165" y2="102" class="wire"/>
+<line x1="125" y1="102" x2="125" y2="142" class="wire"/>
+<line x1="165" y1="102" x2="205" y2="102" class="wire"/>
+<line x1="165" y1="102" x2="165" y2="142" class="wire"/>
+<line x1="205" y1="102" x2="205" y2="142" class="wire"/>
+<line x1="45" y1="142" x2="85" y2="142" class="wire"/>
+<line x1="45" y1="142" x2="45" y2="182" class="wire"/>
+<line x1="85" y1="142" x2="125" y2="142" class="wire"/>
+<line x1="85" y1="142" x2="85" y2="182" class="wire"/>
+<line x1="125" y1="142" x2="165" y2="142" class="wire"/>
+<line x1="125" y1="142" x2="125" y2="182" class="wire"/>
+<line x1="165" y1="142" x2="205" y2="142" class="wire"/>
+<line x1="165" y1="142" x2="165" y2="182" class="wire"/>
+<line x1="205" y1="142" x2="205" y2="182" class="wire"/>
+<line x1="45" y1="182" x2="85" y2="182" class="wire"/>
+<line x1="45" y1="182" x2="45" y2="222" class="wire"/>
+<line x1="85" y1="182" x2="125" y2="182" class="wire"/>
+<line x1="85" y1="182" x2="85" y2="222" class="wire"/>
+<line x1="125" y1="182" x2="165" y2="182" class="wire"/>
+<line x1="125" y1="182" x2="125" y2="222" class="wire"/>
+<line x1="165" y1="182" x2="205" y2="182" class="wire"/>
+<line x1="165" y1="182" x2="165" y2="222" class="wire"/>
+<line x1="205" y1="182" x2="205" y2="222" class="wire"/>
+<line x1="45" y1="222" x2="85" y2="222" class="wire"/>
+<line x1="85" y1="222" x2="125" y2="222" class="wire"/>
+<line x1="125" y1="222" x2="165" y2="222" class="wire"/>
+<line x1="165" y1="222" x2="205" y2="222" class="wire"/>
+<circle cx="45" cy="62" r="14" class="border"/><text x="45" y="62" class="num">2</text>
+<circle cx="85" cy="62" r="14" class="border"/><text x="85" y="62" class="num">3</text>
+<circle cx="125" cy="62" r="14" class="border"/><text x="125" y="62" class="num">3</text>
+<circle cx="165" cy="62" r="14" class="border"/><text x="165" y="62" class="num">3</text>
+<circle cx="205" cy="62" r="14" class="border"/><text x="205" y="62" class="num">2</text>
+<circle cx="45" cy="102" r="14" class="border"/><text x="45" y="102" class="num">3</text>
+<circle cx="85" cy="102" r="14" class="node"/><text x="85" y="102" class="num">4</text>
+<circle cx="125" cy="102" r="14" class="node"/><text x="125" y="102" class="num">4</text>
+<circle cx="165" cy="102" r="14" class="node"/><text x="165" y="102" class="num">4</text>
+<circle cx="205" cy="102" r="14" class="border"/><text x="205" y="102" class="num">3</text>
+<circle cx="45" cy="142" r="14" class="border"/><text x="45" y="142" class="num">3</text>
+<circle cx="85" cy="142" r="14" class="node"/><text x="85" y="142" class="num">4</text>
+<circle cx="125" cy="142" r="14" class="node"/><text x="125" y="142" class="num">4</text>
+<circle cx="165" cy="142" r="14" class="node"/><text x="165" y="142" class="num">4</text>
+<circle cx="205" cy="142" r="14" class="border"/><text x="205" y="142" class="num">3</text>
+<circle cx="45" cy="182" r="14" class="border"/><text x="45" y="182" class="num">3</text>
+<circle cx="85" cy="182" r="14" class="node"/><text x="85" y="182" class="num">4</text>
+<circle cx="125" cy="182" r="14" class="node"/><text x="125" y="182" class="num">4</text>
+<circle cx="165" cy="182" r="14" class="node"/><text x="165" y="182" class="num">4</text>
+<circle cx="205" cy="182" r="14" class="border"/><text x="205" y="182" class="num">3</text>
+<circle cx="45" cy="222" r="14" class="border"/><text x="45" y="222" class="num">2</text>
+<circle cx="85" cy="222" r="14" class="border"/><text x="85" y="222" class="num">3</text>
+<circle cx="125" cy="222" r="14" class="border"/><text x="125" y="222" class="num">3</text>
+<circle cx="165" cy="222" r="14" class="border"/><text x="165" y="222" class="num">3</text>
+<circle cx="205" cy="222" r="14" class="border"/><text x="205" y="222" class="num">2</text>
+<text x="125.0" y="26" class="title" text-anchor="middle">Round 1</text>
+<text x="125.0" y="262" class="label muted" text-anchor="middle">every light with fewer than</text>
+<text x="125.0" y="280" class="label muted" text-anchor="middle">4 connections is on the border</text>
+<line x1="335" y1="102" x2="375" y2="102" class="wire"/>
+<line x1="335" y1="102" x2="335" y2="142" class="wire"/>
+<line x1="375" y1="102" x2="415" y2="102" class="wire"/>
+<line x1="375" y1="102" x2="375" y2="142" class="wire"/>
+<line x1="415" y1="102" x2="415" y2="142" class="wire"/>
+<line x1="335" y1="142" x2="375" y2="142" class="wire"/>
+<line x1="335" y1="142" x2="335" y2="182" class="wire"/>
+<line x1="375" y1="142" x2="415" y2="142" class="wire"/>
+<line x1="375" y1="142" x2="375" y2="182" class="wire"/>
+<line x1="415" y1="142" x2="415" y2="182" class="wire"/>
+<line x1="335" y1="182" x2="375" y2="182" class="wire"/>
+<line x1="375" y1="182" x2="415" y2="182" class="wire"/>
+<circle cx="295" cy="62" r="14" class="gone"/>
+<circle cx="335" cy="62" r="14" class="gone"/>
+<circle cx="375" cy="62" r="14" class="gone"/>
+<circle cx="415" cy="62" r="14" class="gone"/>
+<circle cx="455" cy="62" r="14" class="gone"/>
+<circle cx="295" cy="102" r="14" class="gone"/>
+<circle cx="335" cy="102" r="14" class="border"/><text x="335" y="102" class="num">2</text>
+<circle cx="375" cy="102" r="14" class="border"/><text x="375" y="102" class="num">3</text>
+<circle cx="415" cy="102" r="14" class="border"/><text x="415" y="102" class="num">2</text>
+<circle cx="455" cy="102" r="14" class="gone"/>
+<circle cx="295" cy="142" r="14" class="gone"/>
+<circle cx="335" cy="142" r="14" class="border"/><text x="335" y="142" class="num">3</text>
+<circle cx="375" cy="142" r="14" class="node"/><text x="375" y="142" class="num">4</text>
+<circle cx="415" cy="142" r="14" class="border"/><text x="415" y="142" class="num">3</text>
+<circle cx="455" cy="142" r="14" class="gone"/>
+<circle cx="295" cy="182" r="14" class="gone"/>
+<circle cx="335" cy="182" r="14" class="border"/><text x="335" y="182" class="num">2</text>
+<circle cx="375" cy="182" r="14" class="border"/><text x="375" y="182" class="num">3</text>
+<circle cx="415" cy="182" r="14" class="border"/><text x="415" y="182" class="num">2</text>
+<circle cx="455" cy="182" r="14" class="gone"/>
+<circle cx="295" cy="222" r="14" class="gone"/>
+<circle cx="335" cy="222" r="14" class="gone"/>
+<circle cx="375" cy="222" r="14" class="gone"/>
+<circle cx="415" cy="222" r="14" class="gone"/>
+<circle cx="455" cy="222" r="14" class="gone"/>
+<text x="375.0" y="26" class="title" text-anchor="middle">Round 2</text>
+<text x="375.0" y="262" class="label muted" text-anchor="middle">without the outer ring, the</text>
+<text x="375.0" y="280" class="label muted" text-anchor="middle">next ring has fewer than 4</text>
+<circle cx="545" cy="62" r="14" class="gone"/>
+<circle cx="585" cy="62" r="14" class="gone"/>
+<circle cx="625" cy="62" r="14" class="gone"/>
+<circle cx="665" cy="62" r="14" class="gone"/>
+<circle cx="705" cy="62" r="14" class="gone"/>
+<circle cx="545" cy="102" r="14" class="gone"/>
+<circle cx="585" cy="102" r="14" class="gone"/>
+<circle cx="625" cy="102" r="14" class="gone"/>
+<circle cx="665" cy="102" r="14" class="gone"/>
+<circle cx="705" cy="102" r="14" class="gone"/>
+<circle cx="545" cy="142" r="14" class="gone"/>
+<circle cx="585" cy="142" r="14" class="gone"/>
+<circle cx="625" cy="142" r="14" class="center"/><text x="625" y="142" class="num">0</text>
+<circle cx="665" cy="142" r="14" class="gone"/>
+<circle cx="705" cy="142" r="14" class="gone"/>
+<circle cx="545" cy="182" r="14" class="gone"/>
+<circle cx="585" cy="182" r="14" class="gone"/>
+<circle cx="625" cy="182" r="14" class="gone"/>
+<circle cx="665" cy="182" r="14" class="gone"/>
+<circle cx="705" cy="182" r="14" class="gone"/>
+<circle cx="545" cy="222" r="14" class="gone"/>
+<circle cx="585" cy="222" r="14" class="gone"/>
+<circle cx="625" cy="222" r="14" class="gone"/>
+<circle cx="665" cy="222" r="14" class="gone"/>
+<circle cx="705" cy="222" r="14" class="gone"/>
+<text x="625.0" y="26" class="title" text-anchor="middle">Done</text>
+<text x="625.0" y="262" class="label muted" text-anchor="middle">one light is left:</text>
+<text x="625.0" y="280" class="label muted" text-anchor="middle">the middle</text>
+<line x1="227" y1="142.0" x2="273" y2="142.0" class="flow" marker-end="url(#head-flow)"/>
+<line x1="477" y1="142.0" x2="523" y2="142.0" class="flow" marker-end="url(#head-flow)"/>
+<circle cx="250" cy="318" r="8" class="border"/><text x="264" y="322" class="small muted" text-anchor="start">border: fewer than 4 connections, removed next</text>
+<circle cx="250" cy="340" r="8" class="gone"/><text x="264" y="344" class="small muted" text-anchor="start">already removed</text>
+</svg>
