@@ -1,13 +1,14 @@
-use crate::days::day_7::location::Rule;
+use crate::days::day_7::location::{Locations, Rule};
 use crate::vec2::Vector2f;
 use std::collections::HashMap;
+use std::ptr::eq;
 
 pub struct Equation {
     coefficients: HashMap<String, f64>,
     constant: Vector2f,
 }
 
-type System = Vec<Equation>;
+pub type System = Vec<Equation>;
 
 pub fn to_equation(name: &str, rule: &Rule) -> Equation {
     match rule {
@@ -24,4 +25,10 @@ pub fn to_equation(name: &str, rule: &Rule) -> Equation {
             constant: Vector2f { x: 0f64, y: 0f64 },
         },
     }
+}
+
+pub fn to_system(locations: &Locations) -> System {
+    locations.iter().flat_map(|(name, rules)| {
+        rules.iter().map(|it| to_equation(name, it))
+    }).collect()
 }

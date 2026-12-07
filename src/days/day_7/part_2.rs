@@ -1,10 +1,12 @@
+use crate::days::day_7::equation::to_system;
 use crate::days::day_7::location::{parse_locations, Locations, Rule};
 use crate::vec2::{Vector2, Vector2i};
 
 pub fn run(input: &str) -> String {
     let locations = parse_locations(input);
-    let Vector2 { x, y } = find_position("X", &locations);
-    format!("{}, {}", x, y)
+    let system = to_system(&locations);
+
+    "".to_string()
 }
 
 fn find_position(name: &str, locations: &Locations) -> Vector2i {
