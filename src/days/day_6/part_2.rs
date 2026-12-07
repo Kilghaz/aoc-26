@@ -14,16 +14,28 @@ fn layout_lights(lights: &LightMap) -> LightGrid {
 
     let mut grid: LightGrid = HashMap::from([(corner_id, Vector2i { x: 0, y: 0 })]);
     let mut current: u64 = corner_id;
+    let mut row = vec![corner_id];
 
     loop {
         let connections = lights.get(&current).unwrap();
         let next = *connections.iter().find(|&it| !grid.contains_key(it) && lights[it].len() < 4).unwrap();
-        grid.insert(next, *grid.get(&current).unwrap() + Direction::Right.into());
+        grid.insert(next, grid[&current] + Direction::Right.into());
+        row.push(next);
         current = next;
 
         if lights[&current].len() == 2 {
             break;
         }
+    }
+
+    while grid.len() < lights.len() {
+        let mut next_row = Vec::new();
+        for id in &row {
+            let above = *lights[id].iter().find(|it| !grid.contains_key(it)).unwrap();
+            grid.insert(above, grid[id] + Direction::Up.into());
+            next_row.push(above);
+        }
+        row = next_row
     }
 
     grid
