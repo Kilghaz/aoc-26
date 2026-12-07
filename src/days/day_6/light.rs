@@ -1,6 +1,8 @@
 use std::collections::HashMap;
+use crate::vec2::Vector2i;
 
 pub type LightMap = HashMap<u64, Vec<u64>>;
+pub type LightGrid = HashMap<u64, Vector2i>;
 
 pub fn parse_lights(input: &str) -> LightMap {
     let mut lights: LightMap = HashMap::new();
