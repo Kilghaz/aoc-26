@@ -5,15 +5,42 @@ use std::collections::HashMap;
 pub fn run(input: &str) -> String {
     let lights = parse_lights(input);
     let grid = layout_lights(&lights);
+    let reference = HashMap::from([
+        (1, Vector2i { x: 47, y: 30 }), // The light with ID 1 goes at coordinates 47,30.
+        (2, Vector2i { x: 29, y: 59 }), // The light with ID 2 goes at coordinates 29,59.
+        (3, Vector2i { x: 56, y: 35 }), // The light with ID 3 goes at coordinates 56,35.
+    ]);
+    let orientation = find_orientation(&grid, &reference);
+    let shift = reference[&1] - orientation(grid[&1]);
+    let Vector2i { x, y } = orientation(grid[&2026]) + shift;
+    format!("x: {}, y: {}", x, y)
+}
 
-    "".to_string()
+type OrientationFn = fn(Vector2i) -> Vector2i;
+static ORIENTATIONS: [OrientationFn; 8] = [
+    |vec: Vector2i| Vector2i { x: vec.x, y: vec.y },
+    |vec: Vector2i| Vector2i { x: vec.x, y: -vec.y },
+    |vec: Vector2i| Vector2i { x: -vec.x, y: vec.y },
+    |vec: Vector2i| Vector2i { x: -vec.x, y: -vec.y },
+    |vec: Vector2i| Vector2i { x: vec.y, y: vec.x },
+    |vec: Vector2i| Vector2i { x: vec.y, y: -vec.x },
+    |vec: Vector2i| Vector2i { x: -vec.y, y: vec.x },
+    |vec: Vector2i| Vector2i { x: -vec.y, y: -vec.x },
+];
+
+fn find_orientation(light_grid: &LightGrid, reference: &LightGrid) -> OrientationFn {
+    *ORIENTATIONS
+        .iter()
+        .find(|&orientation| {
+            orientation(light_grid[&1]).subtract(orientation(light_grid[&2])) == reference[&1] - reference[&2]
+                && orientation(light_grid[&1]).subtract(orientation(light_grid[&3])) == reference[&1] - reference[&3]
+                && orientation(light_grid[&2]).subtract(orientation(light_grid[&3])) == reference[&2] - reference[&3]
+        })
+        .unwrap()
 }
 
 fn layout_lights(lights: &LightMap) -> LightGrid {
-    let (&corner_id, _) = lights
-        .iter()
-        .find(|(_id, connections)| connections.len() == 2)
-        .unwrap();
+    let (&corner_id, _) = lights.iter().find(|(_id, connections)| connections.len() == 2).unwrap();
 
     let mut grid: LightGrid = HashMap::from([(corner_id, Vector2i { x: 0, y: 0 })]);
     let mut current: u64 = corner_id;
