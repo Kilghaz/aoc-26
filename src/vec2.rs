@@ -79,6 +79,12 @@ impl<T: Numeric + Neg<Output = T>> Neg for Vector2<T> {
     }
 }
 
+impl From<Vector2i> for Vector2f {
+    fn from(value: Vector2i) -> Self {
+        Vector2f { x: value.x as f64, y: value.y as f64 }
+    }
+}
+
 #[derive(Debug, Clone, Copy, EnumIter)]
 pub enum Direction {
     Up,
