@@ -4,21 +4,26 @@ use std::collections::HashMap;
 
 pub fn run(input: &str) -> String {
     let lights = parse_lights(input);
-    layout_lights(&lights);
+    let grid = layout_lights(&lights);
 
     "".to_string()
 }
 
 fn layout_lights(lights: &LightMap) -> LightGrid {
-    let (&corner_id, _) = lights.iter().find(|(_id, connections)| connections.len() == 2).unwrap();
+    let (&corner_id, _) = lights
+        .iter()
+        .find(|(_id, connections)| connections.len() == 2)
+        .unwrap();
 
     let mut grid: LightGrid = HashMap::from([(corner_id, Vector2i { x: 0, y: 0 })]);
     let mut current: u64 = corner_id;
     let mut row = vec![corner_id];
 
     loop {
-        let connections = lights.get(&current).unwrap();
-        let next = *connections.iter().find(|&it| !grid.contains_key(it) && lights[it].len() < 4).unwrap();
+        let next = *lights[&current]
+            .iter()
+            .find(|&it| !grid.contains_key(it) && lights[it].len() < 4)
+            .unwrap();
         grid.insert(next, grid[&current] + Direction::Right.into());
         row.push(next);
         current = next;
@@ -35,7 +40,7 @@ fn layout_lights(lights: &LightMap) -> LightGrid {
             grid.insert(above, grid[id] + Direction::Up.into());
             next_row.push(above);
         }
-        row = next_row
+        row = next_row;
     }
 
     grid
