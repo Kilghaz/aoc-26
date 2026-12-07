@@ -32,9 +32,9 @@ fn find_orientation(light_grid: &LightGrid, reference: &LightGrid) -> Orientatio
     *ORIENTATIONS
         .iter()
         .find(|&orientation| {
-            orientation(light_grid[&1]).subtract(orientation(light_grid[&2])) == reference[&1] - reference[&2]
-                && orientation(light_grid[&1]).subtract(orientation(light_grid[&3])) == reference[&1] - reference[&3]
-                && orientation(light_grid[&2]).subtract(orientation(light_grid[&3])) == reference[&2] - reference[&3]
+            orientation(light_grid[&1]) - orientation(light_grid[&2]) == reference[&1] - reference[&2]
+                && orientation(light_grid[&1]) - orientation(light_grid[&3]) == reference[&1] - reference[&3]
+                && orientation(light_grid[&2]) - orientation(light_grid[&3]) == reference[&2] - reference[&3]
         })
         .unwrap()
 }
