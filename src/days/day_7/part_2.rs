@@ -9,7 +9,7 @@ pub fn run(input: &str) -> String {
 }
 
 fn find_position(name: &str, locations: &Locations) -> Vector2i {
-    let system = to_system(&locations);
+    let system = to_system(locations);
     let Vector2f { x, y } = solve(&system, name).unwrap();
     Vector2i { x: x.round() as i64, y: y.round() as i64 }
 }
