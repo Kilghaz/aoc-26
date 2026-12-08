@@ -32,7 +32,7 @@ pub fn solve(system: &System, variable: &str) -> Option<Vector2f> {
                     *other.coefficients.entry(name.clone()).or_insert(0.0) -= k * c;
                 });
                 other.constant = other.constant - eq.constant * k;
-                other.coefficients.remove(&v);
+                other.coefficients.retain(|_, c| c.abs() > 1e-9); // retain vs. remove to account for rounding errors
             })
     });
 
